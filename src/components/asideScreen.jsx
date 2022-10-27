@@ -4,7 +4,7 @@ function AsideScreen() {
       {/* Background Image */}
       <img
         src="/aside-image.png"
-        alt="Chuks Kitchen"
+        alt="Food Palace"
         className="absolute inset-0 w-full h-full object-cover px-1"
       />
 
@@ -13,7 +13,7 @@ function AsideScreen() {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-6">
-        <h1 className="text-5xl font-bold font-serif mb-4">Chuks Kitchen</h1>
+        <h1 className="text-5xl font-bold font-serif mb-4">Food Palace</h1>
         <p className="text-base max-w-xs font-mono">
           Your journey to delicious, authentic Nigerian meals starts here. Sign
           up or log in to order your favorites today!

@@ -30,7 +30,7 @@ function Footer() {
           </div>
           <div className="list-none">
             <li>+234 901 183 8106</li>
-            <li>hello@chucksKitchen.com</li>
+            <li>hello@foodpalace.com</li>
             <li>123 Taste Blvd, Lagos, Nigeria</li>
           </div>
         </div>

@@ -45,7 +45,7 @@ function Cart() {
         ))}
         <a href="" className="text-[rgba(30,136,229,1)]">
           {" "}
-          + Add more items from Chuks Kitchen
+          + Add more items from Food Palace
         </a>
       </div>
     </main>

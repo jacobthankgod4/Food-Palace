@@ -1,6 +1,8 @@
 import soupsSwallow from "../data/soupsSwallow.json";
+import { useCart } from "../context/cartContext";
 
 function SoupsSwallow() {
+  const { addItem } = useCart();
   return (
     <section className="bg-[rgba(243,244,246,1)] flex flex-col items-center justify-center md:pb-40 pb-25">
       <div className="pt-20 flex flex-col items-start gap-10">
@@ -21,7 +23,12 @@ function SoupsSwallow() {
                   <p className="text-[rgba(255,122,24,1)] font-serif">
                     {swallow.price}
                   </p>
-                  <button className="bg-[rgba(255,122,24,1)] rounded-full w-6 h-6 cursor-pointer font-extrabold text-white font-mono">
+                  <button
+                    type="button"
+                    aria-label={`Add ${swallow.name} to cart`}
+                    onClick={() => addItem(swallow)}
+                    className="bg-[rgba(255,122,24,1)] rounded-full w-6 h-6 cursor-pointer font-extrabold text-white font-mono"
+                  >
                     +
                   </button>
                 </div>

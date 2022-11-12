@@ -1,44 +1,62 @@
 [
   {
     "id": 1,
+    "slug": "spicy-tilapia-pepper-soup",
     "title": "Spicy Tilapia Pepper Soup",
     "description": "A comforting and spicy soup with tender tilapia fish, a true Nigerian delicacy.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "soups-swallow",
     "image": "/Spicy-tilapia.svg"
   },
   {
     "id": 2,
+    "slug": "jollof-rice-fried-chicken-special",
     "title": "Jollof Rice & Fried Chicken",
     "description": "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "jollof-rice",
     "image": "/jollof-rice-chicken3.svg"
   },
   {
     "id": 3,
+    "slug": "jollof-rice-fried-chicken-classic",
     "title": "Jollof Rice & Fried Chicken",
     "description": "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "jollof-rice",
     "image": "/jollof-rice-chicken3.svg"
   },
   {
     "id": 4,
+    "slug": "jollof-rice-smoked-chicken",
     "title": "Jollof Rice & Smoked Chicken",
     "description": "Our signature Jollof rice, cooked to perfection, served with succulent Smoked chicken.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "jollof-rice",
     "image": "/jollof-rice-chicken3.svg"
   },
   {
     "id": 5,
+    "slug": "jollof-rice-fried-chicken-feast",
     "title": "Jollof Rice & Fried Chicken",
     "description": "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "jollof-rice",
     "image": "/jollof-rice-fried-chicken.svg"
   },
   {
     "id": 6,
+    "slug": "egusi-soup-pounded-yam",
     "title": "Egusi Soup & Pounded Yam",
     "description": "Rich and savory Egusi soup with assorted meats, paired with freshly pounded yam.",
     "price": "₦3,500",
+    "amount": 3500,
+    "category": "soups-swallow",
     "image": "/egusi-pounded-yam.svg"
   }
 ]

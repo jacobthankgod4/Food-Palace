@@ -1,6 +1,8 @@
 import explorePopular from "../data/explorePopular.json";
+import { useCart } from "../context/cartContext";
 
 function ExplorePopular() {
+  const { addItem } = useCart();
   return (
     <main className="bg-[rgba(243,244,246,1)] flex items-center flex-col justify-center">
       <div className="gap-10 flex flex-col items-start">
@@ -19,7 +21,12 @@ function ExplorePopular() {
                 </div>
                 <div className="flex items-center justify-between relative">
                   <p className="text-[rgba(255,122,24,1)]">{popular.price}</p>
-                  <button className="bg-[rgba(255,122,24,1)] rounded-full w-6 h-6 cursor-pointer font-extrabold text-white font-mono">
+                  <button
+                    type="button"
+                    aria-label={`Add ${popular.name} to cart`}
+                    onClick={() => addItem(popular)}
+                    className="bg-[rgba(255,122,24,1)] rounded-full w-6 h-6 cursor-pointer font-extrabold text-white font-mono"
+                  >
                     +
                   </button>
                 </div>

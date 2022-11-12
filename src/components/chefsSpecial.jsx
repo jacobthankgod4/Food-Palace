@@ -1,6 +1,8 @@
 import chefsSpecial from "../data/chefsSpecial.json";
+import { useCart } from "../context/cartContext";
 
 function ChefsSpecial() {
+  const { addItem } = useCart();
   return (
     <section className="bg-[rgba(243,244,246,1)] flex items-center flex-col justify-center md:pb-40 ">
       <div className="gap-10 flex flex-col items-center mt-40 ">
@@ -19,7 +21,13 @@ function ChefsSpecial() {
                 </div>
                 <div className="flex justify-between items-center">
                   <p className="text-[rgba(255,122,24,1)]">{special.price}</p>
-                  <button className="bg-[rgba(255,122,24,1)] py-2 px-4 rounded-md text-white font-medium">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({ ...special, name: special.title })
+                    }
+                    className="bg-[rgba(255,122,24,1)] py-2 px-4 rounded-md text-white font-medium cursor-pointer"
+                  >
                     Add to Cart
                   </button>
                 </div>

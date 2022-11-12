@@ -5,6 +5,7 @@ import Explore from "./pages/explore";
 import Orders from "./pages/orders";
 import Account from "./pages/account";
 import Login from "./pages/login";
+import Checkout from "./pages/checkout";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route index element={<Home />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/orders" index element={<Orders />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/account" element={<Account />} />
         <Route path="/login" element={<Login />} />
       </Route>

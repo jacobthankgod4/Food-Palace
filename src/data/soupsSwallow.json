@@ -1,23 +1,32 @@
 [
   {
     "id": 1,
+    "slug": "amala-gbegiri-ewedu",
     "name": "Amala with Gbegiri & Ewedu",
     "description": "Classic Amala served with Gbegiri (beans) and Ewedu (jute leaf) soup.",
-    "price": "#3100",
+    "price": "₦3,100",
+    "amount": 3100,
+    "category": "soups-swallow",
     "image": "/amala-gbegiri.svg"
   },
   {
     "id": 2,
+    "slug": "fufu-okra-soup-fish",
     "name": "Fufu & Okra Soup (Fish)",
     "description": "Light Fufu served with fresh okra soup and tilapia fish.",
-    "price": "#3300",
+    "price": "₦3,300",
+    "amount": 3300,
+    "category": "soups-swallow",
     "image": "/fufu-okra.svg"
   },
   {
     "id": 3,
+    "slug": "fufu-okra-soup-fish-large",
     "name": "Fufu & Okra Soup (Fish)",
     "description": "Light Fufu served with fresh okra soup and tilapia fish.",
-    "price": "#3500",
+    "price": "₦3,500",
+    "amount": 3500,
+    "category": "soups-swallow",
     "image": "/fufu-okra.svg"
   }
 ]

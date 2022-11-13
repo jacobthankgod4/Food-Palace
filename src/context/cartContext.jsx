@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -103,9 +104,9 @@ export function CartProvider({ children }) {
     setItems((current) => current.filter((line) => line.slug !== slug));
   }
 
-  function clearCart() {
+  const clearCart = useCallback(() => {
     setItems([]);
-  }
+  }, []);
 
   const subtotal = useMemo(
     () => items.reduce((sum, line) => sum + line.amount * line.quantity, 0),

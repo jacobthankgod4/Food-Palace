@@ -1,0 +1,122 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  ACCEPTED
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+  FAILED
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id           String      @id @default(cuid())
+  slug         String      @unique
+  name         String
+  description  String
+  amount       Int
+  image        String
+  available    Boolean     @default(true)
+  categorySlug String?
+  category     Category?   @relation(fields: [categorySlug], references: [slug])
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  orderItems   OrderItem[]
+
+  @@index([categorySlug])
+}
+
+model Order {
+  id                    String         @id @default(cuid())
+  reference             String         @unique
+  status                OrderStatus    @default(PENDING_PAYMENT)
+  customerName          String
+  customerPhone         String
+  customerEmail         String
+  address               String
+  deliveryInstructions  String?
+  preparationNotes      String?
+  subtotal              Int
+  deliveryFee           Int
+  total                 Int
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+  items                 OrderItem[]
+  payments              Payment[]
+  notifications         Notification[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productSlug  String
+  name         String
+  unitAmount   Int
+  quantity     Int
+  lineTotal    Int
+  product      Product? @relation(fields: [productSlug], references: [slug])
+
+  @@index([orderId])
+}
+
+model Payment {
+  id                String    @id @default(cuid())
+  orderId           String
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reference         String    @unique
+  provider          String    @default("paystack")
+  status            String    @default("initialized")
+  amount            Int
+  currency          String    @default("NGN")
+  channel           String?
+  providerReference String?
+  paidAt            DateTime?
+  raw               Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([orderId])
+}
+
+model Notification {
+  id                String   @id @default(cuid())
+  orderId           String
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  channel           String   @default("whatsapp")
+  mode              String
+  status            String
+  providerMessageId String?
+  error             String?
+  createdAt         DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

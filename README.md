@@ -5,12 +5,14 @@
 
 ## 🚀 Features
 
-- User Sign Up & Login
 - Browse Food Categories
 - View Popular & Chef’s Special Delicacies
-- Add / Remove / Modify Cart Items
-- Checkout System
-- Order Confirmation Page
+- Working cart: quantities, removal, live subtotals and totals
+- Checkout with delivery details and validation
+- Paystack payment (server-side initialise, verify and webhook)
+- Automatic PDF receipt after verified payment
+- WhatsApp order notification (Cloud API, or prefilled click-to-chat)
+- Admin dashboard for orders, menu, prices and settings
 - Responsive Design (Mobile & Desktop)
 - Client-side Routing using React Router
 
@@ -30,10 +32,13 @@ The application follows this user journey:
 
 ## 🛠️ Tech Stack
 
-- React
+- React 19 + Vite
 - React Router
-- Tailwind CSS
+- Tailwind CSS 4
 - JavaScript (ES6+)
+- Vercel serverless functions (`/api`)
+- Prisma + Supabase Postgres
+- Paystack, pdf-lib, WhatsApp Cloud API
 
 ---
 
@@ -109,13 +114,26 @@ cd FOOD-ORDERING-APP
 #### Install dependencies
 
 ```
-bun install
+npm install
 ```
 
-#### Start development server
+#### Configure environment
+
+Copy `.env.example` to `.env.local` and fill in the Supabase, Paystack, WhatsApp and
+admin values. See `docs/HANDOVER.md` for what each variable does.
+
+#### Create the database tables and seed the menu
 
 ```
-bun run dev
+npm run db:push
+npm run db:seed
+```
+
+#### Start development servers
+
+```
+npm run dev:api   # API on port 8787
+npm run dev       # frontend on port 5173 (proxies /api)
 ```
 ----
 ## 📦 Build for Production

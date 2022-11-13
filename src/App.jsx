@@ -6,6 +6,8 @@ import Orders from "./pages/orders";
 import Account from "./pages/account";
 import Login from "./pages/login";
 import Checkout from "./pages/checkout";
+import OrderConfirmation from "./pages/orderConfirmation";
+import Admin from "./pages/admin";
 
 function App() {
   return (
@@ -15,9 +17,11 @@ function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/orders" index element={<Orders />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/account" element={<Account />} />
         <Route path="/login" element={<Login />} />
       </Route>
+      <Route path="/admin" element={<Admin />} />
     </Routes>
   );
 }

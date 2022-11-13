@@ -30,7 +30,7 @@ function validate(form) {
 }
 
 export default function Checkout() {
-  const { items, subtotal, deliveryFee, total, clearCart } = useCart();
+  const { items, subtotal, deliveryFee, total } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
@@ -73,7 +73,8 @@ export default function Checkout() {
       }
 
       if (payload.authorizationUrl) {
-        clearCart();
+        // The cart is cleared only after a verified payment, so a failed or
+        // abandoned payment does not lose the customer's basket.
         window.location.href = payload.authorizationUrl;
         return;
       }

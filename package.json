@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "@prisma/client": "^7.10.1",
+    "@prisma/client": "^6.19.3",
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.1.18",
     "pdf-lib": "^1.17.1",

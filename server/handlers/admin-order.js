@@ -1,6 +1,6 @@
-import { prisma } from "../../_lib/db.js";
-import { requireAdmin } from "../../_lib/requireAdmin.js";
-import { handleError, methodNotAllowed, readBody, sendJson } from "../../_lib/http.js";
+import { prisma } from "../lib/db.js";
+import { requireAdmin } from "../lib/requireAdmin.js";
+import { handleError, methodNotAllowed, readBody, sendJson } from "../lib/http.js";
 
 const ALLOWED_STATUSES = [
   "PAID",

@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
-import { requireAdmin } from "../_lib/requireAdmin.js";
-import { handleError, methodNotAllowed, readRawBody, sendJson } from "../_lib/http.js";
+import { requireAdmin } from "../lib/requireAdmin.js";
+import { handleError, methodNotAllowed, readRawBody, sendJson } from "../lib/http.js";
 
 const BUCKET = "food-images";
 

@@ -1,8 +1,8 @@
-import { prisma } from "../_lib/db.js";
-import { verifyTransaction } from "../_lib/paystack.js";
-import { markOrderPaid } from "../_lib/orders.js";
-import { notifyRestaurantOfPaidOrder } from "../_lib/notify.js";
-import { handleError, methodNotAllowed, sendJson } from "../_lib/http.js";
+import { prisma } from "../lib/db.js";
+import { verifyTransaction } from "../lib/paystack.js";
+import { markOrderPaid } from "../lib/orders.js";
+import { notifyRestaurantOfPaidOrder } from "../lib/notify.js";
+import { handleError, methodNotAllowed, sendJson } from "../lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);

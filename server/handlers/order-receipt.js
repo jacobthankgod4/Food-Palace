@@ -1,6 +1,6 @@
-import { prisma } from "../../_lib/db.js";
-import { buildReceiptPdf } from "../../_lib/receipt.js";
-import { handleError, sendJson } from "../../_lib/http.js";
+import { prisma } from "../lib/db.js";
+import { buildReceiptPdf } from "../lib/receipt.js";
+import { handleError, sendJson } from "../lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return sendJson(res, 405, { message: "Method not allowed." });
@@ -16,11 +16,16 @@ export default async function handler(req, res) {
       include: { items: true, payments: true },
     });
 
-    if (!order || order.status === "PENDING_PAYMENT" || order.status === "FAILED") {
+    if (!order) {
       return sendJson(res, 404, { message: "Receipt not available for this order." });
     }
 
     const payment = order.payments.find((row) => row.status === "success");
+    if (!payment) {
+      return sendJson(res, 404, {
+        message: "This order has no verified payment, so there is no receipt yet.",
+      });
+    }
     const pdf = await buildReceiptPdf(
       order,
       payment?.providerReference || payment?.reference,

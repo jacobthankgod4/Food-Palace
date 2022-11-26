@@ -1,5 +1,5 @@
-import { clearSessionCookie } from "../_lib/session.js";
-import { sendJson } from "../_lib/http.js";
+import { clearSessionCookie } from "../lib/session.js";
+import { sendJson } from "../lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

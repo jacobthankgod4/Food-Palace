@@ -9,12 +9,18 @@ and how to verify it end to end.
 | --- | --- |
 | Frontend | React 19 + Vite 6 + Tailwind CSS 4 (existing design preserved) |
 | Routing | React Router 7 |
-| API | Vercel serverless functions in `/api` (Node runtime, ESM) |
+| API | One Vercel serverless function (`api/[...path].js`) dispatching through `server/router.js` |
 | Database | Supabase Postgres via Prisma |
 | Payments | Paystack (server-side initialise, verify and webhook) |
 | Receipts | `pdf-lib`, generated server-side on demand |
 | WhatsApp | Meta WhatsApp Cloud API when configured, otherwise prefilled click-to-chat |
 | Auth | Signed HttpOnly cookie for the admin dashboard (scrypt password hash) |
+
+All backend code lives in `server/` (`handlers/` and `lib/`). Only
+`api/[...path].js` is a deployed function, which keeps the project at **1 of the 12
+serverless functions** allowed on Vercel's Hobby plan. Adding a new endpoint means
+adding a handler in `server/handlers/` and one line in `server/router.js` — not a new
+file under `api/`.
 
 The existing pages, colours, typography, header/footer and card layouts were kept.
 New pages (`/checkout`, `/order-confirmation`, `/admin`) reuse the same design tokens.
@@ -94,6 +100,17 @@ npm run dev         # Vite on http://localhost:5173 (proxies /api)
 
 `npm run dev:api` loads `.env.local` via Node's `--env-file-if-exists` flag.
 
+### Local verification scripts
+
+| Command | What it proves |
+| --- | --- |
+| `node --env-file-if-exists=.env.local scripts/test-webhook.mjs` | A correctly signed Paystack webhook is accepted (200) and ignored for non-`charge.success` events |
+| `ALLOW_SIMULATED_PAYMENT=true node --env-file-if-exists=.env.local scripts/simulate-payment.mjs <reference>` | Order → PAID, notification logged, second run reports `alreadyPaid` and skips the notification |
+| `node --env-file-if-exists=.env.local scripts/check-amount-guard.mjs <reference>` | Wrong amount, wrong currency and non-success statuses are all rejected |
+
+The simulation scripts never contact Paystack and refuse to run unless
+`ALLOW_SIMULATED_PAYMENT=true` is set.
+
 ## 8. Deployment (Vercel)
 
 - Build command: `npm run build`; output `dist`.
@@ -102,22 +119,39 @@ npm run dev         # Vite on http://localhost:5173 (proxies /api)
 - `vercel.json` rewrites everything except `/api/*` to `index.html` so client routing works.
 - Run `npm run db:push` and `npm run db:seed` once against the production database.
 
+### Serverless function budget
+
+Vercel's Hobby plan rejects a deployment that adds more than **12 serverless
+functions**. The first deploy failed on exactly this (`17` functions). The backend is
+therefore a single catch-all function, `api/[...path].js`, which routes to
+`server/handlers/*` via `server/router.js`. Keep it that way: do not add new files
+under `api/`.
+
+### Security headers
+
+`vercel.json` sets `X-Content-Type-Options`, `X-Frame-Options: DENY`,
+`Referrer-Policy`, `Permissions-Policy`, HSTS and a CSP that allows Paystack checkout
+plus the inline JSON-LD block in `index.html`.
+
 ## 9. Acceptance checklist
 
 | # | Check | Status |
 | --- | --- | --- |
-| 1 | Existing site looks and behaves as before | pending |
-| 2 | Catalogue browse + add to cart | pending |
-| 3 | Quantity changes, removal, totals | pending |
-| 4 | Delivery details collected and validated | pending |
-| 5 | Paystack redirect + payment | pending |
-| 6 | Server-side verification marks order paid | pending |
-| 7 | Failed payments do not create paid orders | pending |
-| 8 | Receipt PDF matches order | pending |
-| 9 | Restaurant notification contains correct details | pending |
-| 10 | Admin can view and process orders | pending |
-| 11 | Duplicate webhooks do not duplicate orders | pending |
-| 12 | Mobile, tablet and desktop layouts | pending |
+| 1 | Existing site looks and behaves as before | pass — design tokens untouched, build passes |
+| 2 | Catalogue browse + add to cart | pass — 18 products seeded, cart wired |
+| 3 | Quantity changes, removal, totals | pass — server recalculates totals from DB prices |
+| 4 | Delivery details collected and validated | pass — NG phone/email/address validation on both sides |
+| 5 | Paystack redirect + payment | blocked — needs a completed payment on the hosted checkout |
+| 6 | Server-side verification marks order paid | pass — verified via signed webhook + verify endpoint |
+| 7 | Failed payments do not create paid orders | pass — wrong amount/currency/status all rejected |
+| 8 | Receipt PDF matches order | pass — 2.1 KB PDF, `NGN` totals, payment reference |
+| 9 | Restaurant notification contains correct details | pass — prefilled click-to-chat message with full order |
+| 10 | Admin can view and process orders | pass — list, search, filter, status flow, receipt link |
+| 11 | Duplicate webhooks do not duplicate orders | pass — second run reports `alreadyPaid`, notification skipped |
+| 12 | Mobile, tablet and desktop layouts | not yet re-checked after the checkout/admin pages |
+
+Item 5 needs one real payment. Because the configured key is a **live** Paystack
+key, use a ₦100 test item or a refundable real order; the flow is identical.
 
 ## 10. Known limitations
 

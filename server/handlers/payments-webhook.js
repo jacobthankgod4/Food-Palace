@@ -1,7 +1,7 @@
-import { markOrderPaid } from "../_lib/orders.js";
-import { notifyRestaurantOfPaidOrder } from "../_lib/notify.js";
-import { isValidWebhookSignature } from "../_lib/paystack.js";
-import { handleError, readRawBody, sendJson } from "../_lib/http.js";
+import { markOrderPaid } from "../lib/orders.js";
+import { notifyRestaurantOfPaidOrder } from "../lib/notify.js";
+import { isValidWebhookSignature } from "../lib/paystack.js";
+import { handleError, readRawBody, sendJson } from "../lib/http.js";
 
 export const config = { api: { bodyParser: false } };
 

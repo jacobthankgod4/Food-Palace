@@ -1,6 +1,6 @@
-import { createOrder } from "../_lib/orders.js";
-import { handleError, methodNotAllowed, readBody, sendJson } from "../_lib/http.js";
-import { clientIp, rateLimit } from "../_lib/rateLimit.js";
+import { createOrder } from "../lib/orders.js";
+import { handleError, methodNotAllowed, readBody, sendJson } from "../lib/http.js";
+import { clientIp, rateLimit } from "../lib/rateLimit.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, ["POST"]);

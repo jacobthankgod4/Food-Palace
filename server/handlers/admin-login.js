@@ -1,9 +1,9 @@
-import { handleError, methodNotAllowed, readBody, sendJson } from "../_lib/http.js";
+import { handleError, methodNotAllowed, readBody, sendJson } from "../lib/http.js";
 import {
   adminEmail,
   createSessionCookie,
   verifyPassword,
-} from "../_lib/session.js";
+} from "../lib/session.js";
 
 const attempts = new Map();
 const WINDOW_MS = 10 * 60 * 1000;

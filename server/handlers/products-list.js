@@ -1,5 +1,5 @@
-import { prisma } from "../_lib/db.js";
-import { handleError, methodNotAllowed, sendJson } from "../_lib/http.js";
+import { prisma } from "../lib/db.js";
+import { handleError, methodNotAllowed, sendJson } from "../lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);

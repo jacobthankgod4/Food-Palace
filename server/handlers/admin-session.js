@@ -1,5 +1,5 @@
-import { getSession } from "../_lib/session.js";
-import { sendJson } from "../_lib/http.js";
+import { getSession } from "../lib/session.js";
+import { sendJson } from "../lib/http.js";
 
 export default async function handler(req, res) {
   const session = getSession(req);

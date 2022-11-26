@@ -1,5 +1,8 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { formatNaira } from "../../src/lib/money.js";
+
+// PDF standard fonts use WinAnsi, which has no naira glyph, so receipts print
+// "NGN 11,200" instead of the naira symbol.
+const money = (naira) => `NGN ${(Number(naira) || 0).toLocaleString("en-NG")}`;
 
 const ORANGE = rgb(1, 0.478, 0.094);
 const DARK = rgb(0.15, 0.15, 0.15);
@@ -28,7 +31,7 @@ export async function buildReceiptPdf(order, paymentReference) {
   y -= 20;
   text("Nigerian home cooking", { size: 10, color: MUTED });
   y -= 14;
-  text("123 Taste Blvd, Lagos, Nigeria · hello@foodpalace.com", { size: 9, color: MUTED });
+  text("123 Taste Blvd, Lagos, Nigeria | hello@foodpalace.com", { size: 9, color: MUTED });
 
   y -= 34;
   page.drawLine({
@@ -76,8 +79,8 @@ export async function buildReceiptPdf(order, paymentReference) {
 
   for (const item of order.items) {
     y -= 18;
-    text(`${item.name} × ${item.quantity}`, { size: 10 });
-    const amount = formatNaira(item.lineTotal);
+    text(`${item.name} x ${item.quantity}`, { size: 10 });
+    const amount = money(item.lineTotal);
     page.drawText(amount, {
       x: 545 - bold.widthOfTextAtSize(amount, 10),
       y,
@@ -107,9 +110,9 @@ export async function buildReceiptPdf(order, paymentReference) {
     });
   };
 
-  row("Subtotal", formatNaira(order.subtotal));
-  row("Delivery fee", formatNaira(order.deliveryFee));
-  row("TOTAL PAID", formatNaira(order.total), true, ORANGE);
+  row("Subtotal", money(order.subtotal));
+  row("Delivery fee", money(order.deliveryFee));
+  row("TOTAL PAID", money(order.total), true, ORANGE);
 
   y -= 30;
   text("Payment", { size: 12, useBold: true });

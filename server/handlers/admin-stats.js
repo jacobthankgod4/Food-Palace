@@ -1,6 +1,6 @@
-import { prisma } from "../_lib/db.js";
-import { requireAdmin } from "../_lib/requireAdmin.js";
-import { handleError, methodNotAllowed, sendJson } from "../_lib/http.js";
+import { prisma } from "../lib/db.js";
+import { requireAdmin } from "../lib/requireAdmin.js";
+import { handleError, methodNotAllowed, sendJson } from "../lib/http.js";
 
 function startOfDay(date) {
   const copy = new Date(date);

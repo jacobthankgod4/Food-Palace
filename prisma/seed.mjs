@@ -77,7 +77,7 @@ async function main() {
     update: {},
     create: {
       key: "restaurantWhatsappNumber",
-      value: process.env.WHATSAPP_RESTAURANT_NUMBER || "2349011838106",
+      value: process.env.WHATSAPP_RESTAURANT_NUMBER || "2349127978328",
     },
   });
 

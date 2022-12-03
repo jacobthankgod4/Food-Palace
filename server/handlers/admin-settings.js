@@ -33,7 +33,7 @@ export default async function handler(req, res) {
         if (key === "restaurantWhatsappNumber" && !/^\d{10,15}$/.test(value)) {
           return sendJson(res, 400, {
             message:
-              "WhatsApp number must be 10-15 digits in international format, e.g. 2349011838106.",
+              "WhatsApp number must be 10-15 digits in international format, e.g. 2349127978328.",
           });
         }
 

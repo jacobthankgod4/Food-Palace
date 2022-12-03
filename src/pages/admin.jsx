@@ -567,7 +567,7 @@ function SettingsTab() {
             restaurantWhatsappNumber: event.target.value,
           }))
         }
-        placeholder="2349011838106"
+        placeholder="2349127978328"
         className="border border-stone-400 rounded-md h-12 px-4"
       />
       {error && <p className="text-red-600 font-mono text-[13px]">{error}</p>}

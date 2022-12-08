@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "peppered-gizzard",
+    "name": "Peppered Gizzard",
+    "description": "Spicy, tender chicken gizzard tossed in pepper sauce.",
+    "price": "₦2,500",
+    "amount": 2500,
+    "category": "snacks-sides",
+    "image": "/grills-bbq2.svg"
+  },
+  {
+    "id": 2,
+    "slug": "fried-plantain",
+    "name": "Fried Plantain (Dodo)",
+    "description": "Sweet ripe plantain fried until golden.",
+    "price": "₦1,000",
+    "amount": 1000,
+    "category": "snacks-sides",
+    "image": "/grills-bbq2.svg"
+  },
+  {
+    "id": 3,
+    "slug": "coleslaw-side",
+    "name": "Coleslaw Side",
+    "description": "Creamy, crunchy coleslaw with fresh vegetables.",
+    "price": "₦800",
+    "amount": 800,
+    "category": "snacks-sides",
+    "image": "/grills-bbq2.svg"
+  }
+]

@@ -48,15 +48,15 @@ function LoginForm({ onSignedIn }) {
     <div className="min-h-screen flex items-center justify-center px-4">
       <form
         onSubmit={submit}
-        className="flex flex-col gap-4 w-full max-w-sm border border-stone-200 p-8"
+        className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-stone-200 p-8 shadow-sm"
       >
         <h1 className="font-serif font-bold text-2xl">
-          Food Palace <span className="text-[rgba(255,122,24,1)]">Admin</span>
+          Food Palace <span className="text-brand-700">Admin</span>
         </h1>
-        <p className="font-mono text-[13px] text-stone-500">
+        <p className="text-[13px] text-stone-600">
           Sign in to manage orders and the menu.
         </p>
-        <label className="text-[16px] text-[rgba(59,71,88,1)]" htmlFor="admin-email">
+        <label className="label-text" htmlFor="admin-email">
           Email
         </label>
         <input
@@ -64,10 +64,10 @@ function LoginForm({ onSignedIn }) {
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="border border-stone-400 rounded-md h-12 px-4 outline-stone-400"
+          className="field"
           autoComplete="username"
         />
-        <label className="text-[16px] text-[rgba(59,71,88,1)]" htmlFor="admin-password">
+        <label className="label-text" htmlFor="admin-password">
           Password
         </label>
         <input
@@ -75,14 +75,14 @@ function LoginForm({ onSignedIn }) {
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="border border-stone-400 rounded-md h-12 px-4 outline-stone-400"
+          className="field"
           autoComplete="current-password"
         />
-        {error && <p className="text-red-600 text-[13px] font-mono">{error}</p>}
+        {error && <p className="text-red-600 text-[13px] font-sans">{error}</p>}
         <button
           type="submit"
           disabled={busy}
-          className="bg-[rgba(255,122,24,1)] text-white rounded-md py-3 font-serif font-semibold disabled:opacity-60"
+          className="btn-primary w-full"
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
@@ -137,12 +137,12 @@ function OrdersTab() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search reference, name, phone"
-          className="border border-stone-400 rounded-md h-11 px-4 outline-stone-400 md:w-80"
+          className="field md:w-80"
         />
         <select
           value={status}
           onChange={(event) => setStatus(event.target.value)}
-          className="border border-stone-400 rounded-md h-11 px-4 outline-stone-400"
+          className="field w-auto"
         >
           <option value="">All statuses</option>
           {["PENDING_PAYMENT", "PAID", ...STATUS_FLOW.slice(1)].map((option) => (
@@ -154,18 +154,18 @@ function OrdersTab() {
         <button
           type="button"
           onClick={load}
-          className="bg-[rgba(255,122,24,1)] text-white rounded-md px-5 py-2 font-serif"
+          className="btn-primary px-5 py-2"
         >
           Refresh
         </button>
       </div>
 
-      {error && <p className="text-red-600 font-mono text-[13px]">{error}</p>}
-      {loading && <p className="font-mono text-[13px]">Loading orders…</p>}
+      {error && <p className="text-[13px] text-red-700">{error}</p>}
+      {loading && <p className="text-[13px] text-stone-600">Loading orders…</p>}
 
-      <div className="overflow-x-auto border border-stone-200">
-        <table className="min-w-full text-[13px] font-mono">
-          <thead className="bg-[rgba(243,244,246,1)] text-left">
+      <div className="overflow-x-auto rounded-xl border border-stone-200">
+        <table className="min-w-full text-sm">
+          <thead className="bg-stone-100 text-left">
             <tr>
               <th className="p-3">Reference</th>
               <th className="p-3">Customer</th>
@@ -215,7 +215,7 @@ function OrdersTab() {
                     onChange={(event) =>
                       changeStatus(order.reference, event.target.value)
                     }
-                    className="border border-stone-400 rounded-md px-2 py-1"
+                    className="rounded-lg border border-stone-300 bg-white px-2 py-1"
                   >
                     {order.status === "PENDING_PAYMENT" && (
                       <option value="PENDING_PAYMENT">PENDING PAYMENT</option>
@@ -234,7 +234,7 @@ function OrdersTab() {
                       href={`/api/orders/${encodeURIComponent(order.reference)}/receipt`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[rgba(30,136,229,1)]"
+                      className="font-medium text-brand-700 underline underline-offset-2"
                     >
                       PDF
                     </a>
@@ -358,11 +358,11 @@ function MenuTab() {
 
   return (
     <section className="flex flex-col gap-8">
-      {error && <p className="text-red-600 font-mono text-[13px]">{error}</p>}
+      {error && <p className="text-[13px] text-red-700">{error}</p>}
 
       <form
         onSubmit={createProduct}
-        className="border border-stone-200 p-5 flex flex-col gap-3"
+        className="flex flex-col gap-3 rounded-xl border border-stone-200 p-5"
       >
         <h3 className="font-serif font-bold text-[20px]">Add a meal</h3>
         <div className="grid md:grid-cols-2 gap-3">
@@ -373,7 +373,7 @@ function MenuTab() {
             onChange={(event) =>
               setDraft((current) => ({ ...current, name: event.target.value }))
             }
-            className="border border-stone-400 rounded-md h-11 px-3"
+            className="field"
           />
           <input
             required
@@ -384,7 +384,7 @@ function MenuTab() {
             onChange={(event) =>
               setDraft((current) => ({ ...current, amount: event.target.value }))
             }
-            className="border border-stone-400 rounded-md h-11 px-3"
+            className="field"
           />
           <select
             value={draft.categorySlug}
@@ -394,7 +394,7 @@ function MenuTab() {
                 categorySlug: event.target.value,
               }))
             }
-            className="border border-stone-400 rounded-md h-11 px-3"
+            className="field"
           >
             <option value="">No category</option>
             {categories.map((category) => (
@@ -409,7 +409,7 @@ function MenuTab() {
             onChange={(event) =>
               setDraft((current) => ({ ...current, image: event.target.value }))
             }
-            className="border border-stone-400 rounded-md h-11 px-3"
+            className="field"
           />
         </div>
         <textarea
@@ -419,7 +419,7 @@ function MenuTab() {
             setDraft((current) => ({ ...current, description: event.target.value }))
           }
           rows={2}
-          className="border border-stone-400 rounded-md px-3 py-2"
+          className="field-area"
         />
         <div className="flex flex-wrap items-center gap-3">
           <input
@@ -429,21 +429,21 @@ function MenuTab() {
               const file = event.target.files?.[0];
               if (file) uploadImage(file);
             }}
-            className="text-[13px] font-mono"
+            className="text-[13px] font-sans"
           />
-          {uploading && <span className="font-mono text-[13px]">Uploading…</span>}
+          {uploading && <span className="text-[13px] text-stone-600">Uploading…</span>}
           <button
             type="submit"
-            className="bg-[rgba(255,122,24,1)] text-white rounded-md px-5 py-2 font-serif ml-auto"
+            className="btn-primary ml-auto px-5 py-2"
           >
             Add meal
           </button>
         </div>
       </form>
 
-      <div className="overflow-x-auto border border-stone-200">
-        <table className="min-w-full text-[13px] font-mono">
-          <thead className="bg-[rgba(243,244,246,1)] text-left">
+      <div className="overflow-x-auto rounded-xl border border-stone-200">
+        <table className="min-w-full text-sm">
+          <thead className="bg-stone-100 text-left">
             <tr>
               <th className="p-3">Meal</th>
               <th className="p-3">Category</th>
@@ -471,7 +471,7 @@ function MenuTab() {
                         updateProduct(product.slug, { amount });
                       }
                     }}
-                    className="border border-stone-400 rounded-md h-9 px-2 w-28"
+                    className="h-9 w-28 rounded-lg border border-stone-300 px-2"
                   />
                 </td>
                 <td className="p-3">
@@ -489,7 +489,7 @@ function MenuTab() {
                   <button
                     type="button"
                     onClick={() => removeProduct(product.slug)}
-                    className="text-red-600"
+                    className="font-medium text-red-700 hover:underline"
                   >
                     Remove
                   </button>
@@ -534,12 +534,12 @@ function SettingsTab() {
   }
 
   if (!settings) {
-    return <p className="font-mono text-[13px]">Loading settings…</p>;
+    return <p className="text-[13px] text-stone-600">Loading settings…</p>;
   }
 
   return (
     <form onSubmit={save} className="flex flex-col gap-4 max-w-md">
-      <label className="text-[16px] text-[rgba(59,71,88,1)]" htmlFor="deliveryFee">
+      <label className="label-text" htmlFor="deliveryFee">
         Delivery fee (₦)
       </label>
       <input
@@ -550,10 +550,10 @@ function SettingsTab() {
         onChange={(event) =>
           setSettings((current) => ({ ...current, deliveryFee: event.target.value }))
         }
-        className="border border-stone-400 rounded-md h-12 px-4"
+        className="field"
       />
       <label
-        className="text-[16px] text-[rgba(59,71,88,1)]"
+        className="label-text"
         htmlFor="whatsappNumber"
       >
         Restaurant WhatsApp number
@@ -568,13 +568,13 @@ function SettingsTab() {
           }))
         }
         placeholder="2349127978328"
-        className="border border-stone-400 rounded-md h-12 px-4"
+        className="field"
       />
-      {error && <p className="text-red-600 font-mono text-[13px]">{error}</p>}
-      {saved && <p className="text-green-700 font-mono text-[13px]">Settings saved.</p>}
+      {error && <p className="text-[13px] text-red-700">{error}</p>}
+      {saved && <p className="text-[13px] text-green-700">Settings saved.</p>}
       <button
         type="submit"
-        className="bg-[rgba(255,122,24,1)] text-white rounded-md py-3 font-serif font-semibold"
+        className="btn-primary w-full"
       >
         Save settings
       </button>
@@ -618,7 +618,7 @@ export default function Admin() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-mono">
+      <div className="flex min-h-screen items-center justify-center text-stone-600">
         Checking your session…
       </div>
     );
@@ -629,22 +629,22 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen px-4 md:px-12 py-8 flex flex-col gap-8">
+    <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-8 md:px-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-serif font-bold text-2xl">
-            Food Palace <span className="text-[rgba(255,122,24,1)]">Admin</span>
+            Food Palace <span className="text-brand-700">Admin</span>
           </h1>
-          <p className="font-mono text-[12px] text-stone-500">{session.email}</p>
+          <p className="font-sans text-[12px] text-stone-500">{session.email}</p>
         </div>
         <div className="flex items-center gap-4">
-          <a href="/" className="text-[rgba(30,136,229,1)] font-mono text-[13px]">
+          <a href="/" className="text-[13px] font-medium text-brand-700 underline underline-offset-2">
             View website
           </a>
           <button
             type="button"
             onClick={signOut}
-            className="border border-stone-400 rounded-md px-4 py-2 font-serif text-[14px]"
+            className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
           >
             Sign out
           </button>
@@ -659,7 +659,7 @@ export default function Admin() {
             onClick={() => setTab(item.id)}
             className={`px-4 py-2 font-serif ${
               tab === item.id
-                ? "border-b-2 border-[rgba(255,122,24,1)] text-[rgba(255,122,24,1)] font-bold"
+                ? "border-b-2 border-brand-600 font-semibold text-brand-700"
                 : "text-stone-600"
             }`}
           >

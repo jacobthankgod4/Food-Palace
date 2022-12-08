@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "akara-pap",
+    "name": "Akara & Pap",
+    "description": "Golden bean cakes served with smooth, warm pap and sugar.",
+    "price": "₦1,800",
+    "amount": 1800,
+    "category": "breakfast",
+    "image": "/explore-jollof-veg.svg"
+  },
+  {
+    "id": 2,
+    "slug": "yam-eggs",
+    "name": "Boiled Yam & Eggs",
+    "description": "Soft boiled yam with peppered egg sauce.",
+    "price": "₦2,000",
+    "amount": 2000,
+    "category": "breakfast",
+    "image": "/explore-jollof-veg.svg"
+  },
+  {
+    "id": 3,
+    "slug": "moi-moi-breakfast",
+    "name": "Moi Moi (Breakfast)",
+    "description": "Steamed bean pudding with egg and fish, served warm.",
+    "price": "₦1,500",
+    "amount": 1500,
+    "category": "breakfast",
+    "image": "/explore-jollof-veg.svg"
+  }
+]

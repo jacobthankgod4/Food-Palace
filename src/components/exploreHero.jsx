@@ -1,10 +1,24 @@
 function ExploreHero() {
   return (
-    <section className="md:bg-[url('/hero-screen2.svg')] bg-[url('/Home-screen-mobile.svg')] min-h-[45vh] bg-cover bg-center w-full md:min-h-[40vh] text-white font-serif md:py-40 md:px-30 flex flex-col gap-4 py-40 px-6 ">
-      <h1 className="md:text-6xl text-4xl">Food Palace</h1>
-      <p className="md:text-[26px] text-[18px]">
-        Food Palace Nigerian Home Cooking 4.8 (1.2k)
-      </p>
+    <section className="relative isolate overflow-hidden bg-stone-900 text-white">
+      <img
+        src="/hero-screen2.svg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/60 to-stone-950/25"
+      />
+      <div className="page-wrap flex min-h-[260px] flex-col justify-center gap-3 py-14 md:min-h-[320px] md:py-20">
+        <h1 className="font-serif text-4xl font-bold text-white md:text-6xl">
+          Food Palace
+        </h1>
+        <p className="text-base text-stone-100 md:text-xl">
+          Nigerian home cooking &middot; Rated 4.8 by 1.2k customers
+        </p>
+      </div>
     </section>
   );
 }

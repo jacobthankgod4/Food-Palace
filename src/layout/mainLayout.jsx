@@ -4,15 +4,13 @@ import Footer from "../components/footer";
 
 function MainLayout() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
-      <div className="hidden md:block">
-        <Footer />
-      </div>
-    </>
+      <Footer />
+    </div>
   );
 }
 

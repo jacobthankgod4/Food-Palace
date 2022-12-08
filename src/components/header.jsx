@@ -3,9 +3,11 @@ import NavBar from "./navBar";
 
 function Header() {
   return (
-    <header className="py-2 md:py-0 flex items-center justify-between px-8 md:p-40">
-          <Logo />
-          <NavBar/>
+    <header className="sticky top-0 z-40 border-b border-stone-100 bg-white/95 backdrop-blur">
+      <div className="page-wrap flex items-center justify-between gap-4 py-3 md:py-4">
+        <Logo />
+        <NavBar />
+      </div>
     </header>
   );
 }

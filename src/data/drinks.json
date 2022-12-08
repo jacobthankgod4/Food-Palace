@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "zobo-drink",
+    "name": "Zobo Drink",
+    "description": "Chilled hibiscus drink with ginger and pineapple, lightly sweetened.",
+    "price": "₦800",
+    "amount": 800,
+    "category": "drinks-beverages",
+    "image": "/jollof-rice-chicken3.svg"
+  },
+  {
+    "id": 2,
+    "slug": "chapman-mocktail",
+    "name": "Chapman Mocktail",
+    "description": "Refreshing Nigerian Chapman with citrus, cucumber and a splash of grenadine.",
+    "price": "₦1,500",
+    "amount": 1500,
+    "category": "drinks-beverages",
+    "image": "/jollof-rice-chicken3.svg"
+  },
+  {
+    "id": 3,
+    "slug": "palm-wine-glass",
+    "name": "Palm Wine (Glass)",
+    "description": "Fresh, lightly fermented palm wine served chilled.",
+    "price": "₦1,000",
+    "amount": 1000,
+    "category": "drinks-beverages",
+    "image": "/jollof-rice-chicken3.svg"
+  }
+]

@@ -120,3 +120,11 @@ model Setting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  phone        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}

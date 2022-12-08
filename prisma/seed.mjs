@@ -12,6 +12,9 @@ const CATEGORY_SLUGS = {
   "Swallow & Soups": "soups-swallow",
   "Grills & BBQ": "grills-sides",
   "Sweet Treats": "sweet-treats",
+  "Drinks & Beverages": "drinks-beverages",
+  "Breakfast": "breakfast",
+  "Snacks & Sides": "snacks-sides",
 };
 
 const SOURCES = [
@@ -19,6 +22,10 @@ const SOURCES = [
   { file: "explorePopular.json", nameKey: "name" },
   { file: "jollofRice.json", nameKey: "name" },
   { file: "soupsSwallow.json", nameKey: "name" },
+  { file: "sweetTreats.json", nameKey: "name" },
+  { file: "drinks.json", nameKey: "name" },
+  { file: "breakfast.json", nameKey: "name" },
+  { file: "snacks.json", nameKey: "name" },
 ];
 
 async function readJson(file) {

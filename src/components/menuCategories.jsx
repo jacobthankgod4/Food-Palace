@@ -1,22 +1,51 @@
+import { useState } from "react";
+
+const sections = [
+  { value: "popular", label: "Popular" },
+  { value: "jollof-rice", label: "Jollof Rice & Entrees" },
+  { value: "soups-swallow", label: "Swallow & Soups" },
+  { value: "sweet-treats", label: "Sweet Treats" },
+  { value: "drinks-beverages", label: "Drinks & Beverages" },
+  { value: "breakfast", label: "Breakfast" },
+  { value: "snacks-sides", label: "Snacks & Sides" },
+];
+
 function MenuCategories() {
+  const [selected, setSelected] = useState("");
+
+  function handleChange(event) {
+    const value = event.target.value;
+    setSelected(value);
+    if (!value) return;
+    document
+      .getElementById(value)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
-    <div className="flex flex-col gap-3 font-mono bg-[rgba(243,244,246,1)] py-10 md:px-10 px-5">
-      <h2 className="md:text-4xl text-2xl">Menu Categories</h2>
-      <select
-        name="menu"
-        id="menu"
-        className="w-full outline-0 bg-[rgba(255,225,196,1)] h-12 text-2xl rounded-md px-4 py-2"
-      >
-        <option value="popular" className="">
-          Popular
-        </option>
-        <option value="jollof-rice">Jollof Rice & Entrees</option>
-        <option value="swallow-soups">Swallow & Soups</option>
-        <option value="grills-sides">Grills & sides</option>
-        <option value="beverage">Beverages</option>
-        <option value="desserts">Desserts</option>
-      </select>
-    </div>
+    <section className="bg-stone-50 pt-10">
+      <div className="page-wrap flex flex-col gap-3">
+        <label
+          htmlFor="menu-section"
+          className="font-serif text-2xl font-bold text-stone-900 md:text-3xl"
+        >
+          Menu Categories
+        </label>
+        <select
+          id="menu-section"
+          value={selected}
+          onChange={handleChange}
+          className="field max-w-md text-base"
+        >
+          <option value="">Jump to a section</option>
+          {sections.map((section) => (
+            <option key={section.value} value={section.value}>
+              {section.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </section>
   );
 }
 

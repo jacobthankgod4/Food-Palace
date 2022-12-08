@@ -2,31 +2,43 @@
   {
     "id": 1,
     "title": "Jollof Delights",
+    "slug": "jollof-rice",
     "image": "/jollof-delight.svg"
   },
   {
     "id": 2,
     "title": "Swallow & Soups",
+    "slug": "soups-swallow",
     "image": "/swallow-soup.svg"
   },
   {
     "id": 3,
     "title": "Grills & BBQ",
+    "slug": "grills-sides",
     "image": "/grills-bbq.svg"
   },
   {
     "id": 4,
     "title": "Sweet Treats",
+    "slug": "sweet-treats",
     "image": "/sweet-treats.svg"
   },
   {
     "id": 5,
-    "title": "Swallow & Soups",
-    "image": "/swallow-soup2.svg"
+    "title": "Drinks & Beverages",
+    "slug": "drinks-beverages",
+    "image": "/jollof-rice-chicken3.svg"
   },
   {
     "id": 6,
-    "title": "Grills & BBQ",
+    "title": "Breakfast",
+    "slug": "breakfast",
+    "image": "/explore-jollof-veg.svg"
+  },
+  {
+    "id": 7,
+    "title": "Snacks & Sides",
+    "slug": "snacks-sides",
     "image": "/grills-bbq2.svg"
   }
 ]

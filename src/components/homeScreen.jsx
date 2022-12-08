@@ -1,18 +1,33 @@
+import { Link } from "react-router-dom";
+
 function HomeScreen() {
   return (
-    <main className="bg-[url('/Home-screen-mobile.svg')] md:bg-[url('/Welcome.jpg')] bg-cover bg-center bg-no-repeat min-h-[50vh] md:min-h-[70vh] backdrop-blur-xs relative">
-      <div className="flex flex-col gap-6 md:py-50 md:px-20 py-50 px-6">
-        <h1 className="text-[rgba(255,255,255,1)] md:text-5xl md:font-extrabold font-serif md:w-4xl text-3xl font-extrabold w-[95%]">
+    <section className="relative isolate overflow-hidden bg-stone-900 text-white">
+      <img
+        src="/Welcome.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/60 to-stone-950/25"
+      />
+      <div className="page-wrap flex min-h-[420px] flex-col justify-center gap-6 py-16 md:min-h-[560px] md:py-24">
+        <h1 className="max-w-3xl font-serif text-4xl leading-tight font-bold text-white md:text-6xl">
           The Heart of Nigerian Home Cooking
         </h1>
-        <p className="text-[rgba(255,255,255,1)] font-serif md:text-2xl md:font-extrabold font-bold text-[14px]">
+        <p className="max-w-xl text-base text-stone-100 md:text-xl">
           Handcrafted with passion, delivered with care.
         </p>
-        <button className="flex bg-[rgba(255,122,24,1)] w-[65%] text-[rgba(255,255,255,1)] md:w-[16%] rounded-[10px] py-4 px-4 font-serif text-center cursor-pointer hover:bg-amber-600 transition-all font-medium ease-in-out md:font-bold">
-          Discover What's new
-        </button>
+        <div>
+          <Link to="/explore" className="btn-primary px-8 text-base">
+            Explore the menu
+          </Link>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
 

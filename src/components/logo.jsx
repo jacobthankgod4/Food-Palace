@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 
-function Logo() {
+function Logo({ className = "text-brand-700" }) {
   return (
-    <Link to="/" aria-label="Food Palace">
-      <span className="font-serif text-2xl font-bold whitespace-nowrap text-[rgba(255,122,24,1)]">
-        Food Palace
-      </span>
+    <Link
+      to="/"
+      aria-label="Food Palace home"
+      className={`font-serif text-2xl font-bold tracking-tight whitespace-nowrap ${className}`}
+    >
+      Food Palace
     </Link>
   );
 }

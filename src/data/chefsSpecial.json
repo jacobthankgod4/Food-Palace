@@ -21,42 +21,42 @@
   },
   {
     "id": 3,
-    "slug": "jollof-rice-fried-chicken-classic",
-    "title": "Jollof Rice & Fried Chicken",
-    "description": "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
-    "price": "₦3,500",
-    "amount": 3500,
-    "category": "jollof-rice",
-    "image": "/jollof-rice-chicken3.svg"
-  },
-  {
-    "id": 4,
     "slug": "jollof-rice-smoked-chicken",
     "title": "Jollof Rice & Smoked Chicken",
-    "description": "Our signature Jollof rice, cooked to perfection, served with succulent Smoked chicken.",
-    "price": "₦3,500",
-    "amount": 3500,
-    "category": "jollof-rice",
-    "image": "/jollof-rice-chicken3.svg"
-  },
-  {
-    "id": 5,
-    "slug": "jollof-rice-fried-chicken-feast",
-    "title": "Jollof Rice & Fried Chicken",
-    "description": "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
-    "price": "₦3,500",
-    "amount": 3500,
+    "description": "Our signature Jollof rice, cooked to perfection, served with succulent smoked chicken.",
+    "price": "₦3,800",
+    "amount": 3800,
     "category": "jollof-rice",
     "image": "/jollof-rice-fried-chicken.svg"
   },
   {
-    "id": 6,
+    "id": 4,
     "slug": "egusi-soup-pounded-yam",
     "title": "Egusi Soup & Pounded Yam",
     "description": "Rich and savory Egusi soup with assorted meats, paired with freshly pounded yam.",
-    "price": "₦3,500",
-    "amount": 3500,
+    "price": "₦4,000",
+    "amount": 4000,
     "category": "soups-swallow",
     "image": "/egusi-pounded-yam.svg"
+  },
+  {
+    "id": 5,
+    "slug": "amala-gbegiri-ewedu-special",
+    "title": "Amala with Gbegiri & Ewedu",
+    "description": "Classic Amala served with Gbegiri (beans) and Ewedu (jute leaf) soup.",
+    "price": "₦3,100",
+    "amount": 3100,
+    "category": "soups-swallow",
+    "image": "/amala-gbegiri.svg"
+  },
+  {
+    "id": 6,
+    "slug": "fufu-okra-soup-fish-special",
+    "title": "Fufu & Okra Soup (Fish)",
+    "description": "Light Fufu served with fresh okra soup and tilapia fish.",
+    "price": "₦3,300",
+    "amount": 3300,
+    "category": "soups-swallow",
+    "image": "/fufu-okra.svg"
   }
 ]

@@ -1,23 +1,32 @@
+import { Link } from "react-router-dom";
 import categories from "../data/categories.json";
 
 function PopularCategories() {
   return (
-    <section className="bg-[rgba(243,244,246,1)] flex items-center flex-col justify-center">
-      <div className="mt-20 text-center gap-10 flex flex-col items-center ">
-        <h2 className="font-bold text-3xl">Popular Categories</h2>
-        <div className="md:grid md:grid-cols-3 md:gap-20 md:mt-6 flex flex-col gap-12 ">
-          {categories.map((category, index) => (
-            <div
-              className={`bg-white flex flex-col items-center md:pb-15 md:gap-14 pb-4 gap-4 ${index >= 3 ? "hidden md:flex" : ""}`}
+    <section className="bg-stone-50 py-16 md:py-20">
+      <div className="page-wrap flex flex-col items-center gap-10">
+        <h2 className="text-center font-serif text-3xl font-bold text-stone-900">
+          Popular Categories
+        </h2>
+        <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {categories.map((category) => (
+            <Link
               key={category.id}
+              to={`/explore?category=${encodeURIComponent(category.slug)}`}
+              className="group overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-stone-100 transition hover:shadow-md"
             >
-              <img src={category.image} alt={category.title}/>
-              <p className="font-semibold font-serif">{category.title}</p>
-            </div>
+              <img
+                src={category.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+              <p className="p-5 text-center font-serif text-lg font-semibold text-stone-900 group-hover:text-brand-700">
+                {category.title}
+              </p>
+            </Link>
           ))}
-          <button className="md:hidden text-[rgba(30,136,229,1)] -mt-7.5 text-2xl">
-            View All Categories
-          </button>
         </div>
       </div>
     </section>

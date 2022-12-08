@@ -52,83 +52,81 @@ export default function OrderConfirmation() {
 
   if (state.status === "verifying") {
     return (
-      <main className="md:px-35 md:py-25 px-4 py-15 flex flex-col gap-4">
-        <h2 className="md:text-4xl text-2xl font-mono font-bold">
+      <section className="page-wrap flex flex-col gap-4 py-12 md:py-16">
+        <h1 className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
           Verifying your payment…
-        </h2>
-        <p className="font-mono">Please do not close this page.</p>
-      </main>
+        </h1>
+        <p className="text-stone-600">Please do not close this page.</p>
+      </section>
     );
   }
 
   if (state.status === "error") {
     return (
-      <main className="md:px-35 md:py-25 px-4 py-15 flex flex-col gap-5 items-start">
-        <h2 className="md:text-4xl text-2xl font-mono font-bold">
+      <section className="page-wrap flex flex-col items-start gap-4 py-12 md:py-16">
+        <h1 className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
           We could not confirm this order
-        </h2>
-        <p className="font-mono">{state.message}</p>
-        <p className="font-mono text-[14px]">
-          Reference: <span className="font-bold">{reference}</span>
+        </h1>
+        <p className="text-stone-600">{state.message}</p>
+        <p className="text-sm text-stone-600">
+          Reference: <span className="font-semibold text-stone-900">{reference}</span>
         </p>
-        <Link
-          to="/orders"
-          className="bg-[rgba(255,122,24,1)] text-white px-6 py-2 rounded-md font-serif"
-        >
+        <Link to="/orders" className="btn-primary">
           Back to cart
         </Link>
-      </main>
+      </section>
     );
   }
 
   const { order, notification } = state;
 
   return (
-    <main className="md:px-35 md:py-25 px-4 py-15 flex flex-col gap-8">
+    <section className="page-wrap flex flex-col gap-8 py-10 md:py-14">
       <div className="flex flex-col gap-2">
-        <h2 className="md:text-4xl text-2xl font-mono font-bold text-[rgba(255,122,24,1)]">
+        <h1 className="font-serif text-2xl font-bold text-brand-700 md:text-4xl">
           Payment successful
-        </h2>
-        <p className="font-mono">
+        </h1>
+        <p className="text-stone-700">
           Thank you, {order.customerName}. Your order has been confirmed.
         </p>
-        <p className="font-mono text-[14px]">
-          Order reference: <span className="font-bold">{order.reference}</span>
+        <p className="text-sm text-stone-600">
+          Order reference:{" "}
+          <span className="font-semibold text-stone-900">{order.reference}</span>
         </p>
       </div>
 
-      <section className="border border-stone-200 p-5 flex flex-col gap-3 font-mono md:max-w-xl">
-        <h3 className="text-[22px] font-serif font-bold">Order summary</h3>
-        <ul className="flex flex-col gap-2">
+      <section className="flex max-w-xl flex-col gap-3 rounded-xl border border-stone-200 p-5">
+        <h2 className="font-serif text-xl font-bold text-stone-900">
+          Order summary
+        </h2>
+        <ul className="flex flex-col gap-2 text-stone-700">
           {order.items.map((item) => (
             <li key={item.name} className="flex justify-between gap-4">
               <span>
-                {item.name} × {item.quantity}
+                {item.name} &times; {item.quantity}
               </span>
               <span>{formatNaira(item.lineTotal)}</span>
             </li>
           ))}
         </ul>
-        <div className="flex justify-between border-t border-stone-200 pt-3 text-[20px] font-bold">
+        <div className="flex justify-between border-t border-stone-200 pt-3 text-lg font-bold text-stone-900">
           <span>Total paid</span>
-          <span className="text-[rgba(255,122,24,1)]">
-            {formatNaira(order.total)}
-          </span>
+          <span className="text-brand-700">{formatNaira(order.total)}</span>
         </div>
-        <p className="text-[14px]">Delivering to: {order.address}</p>
+        <p className="text-sm text-stone-600">Delivering to: {order.address}</p>
         {order.deliveryInstructions && (
-          <p className="text-[14px]">
+          <p className="text-sm text-stone-600">
             Delivery instructions: {order.deliveryInstructions}
           </p>
         )}
       </section>
 
-      <div className="flex flex-col md:flex-row gap-4">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
         <a
           href={`/api/orders/${encodeURIComponent(order.reference)}/receipt`}
           target="_blank"
           rel="noreferrer"
-          className="bg-[rgba(255,122,24,1)] text-white text-center px-6 py-3 rounded-md font-serif font-semibold"
+          className="btn-primary"
         >
           Download receipt (PDF)
         </a>
@@ -137,26 +135,26 @@ export default function OrderConfirmation() {
             href={notification.link}
             target="_blank"
             rel="noreferrer"
-            className="border border-[rgba(255,122,24,1)] text-[rgba(255,122,24,1)] text-center px-6 py-3 rounded-md font-serif font-semibold"
+            className="btn-outline"
           >
             Send order details to the restaurant on WhatsApp
           </a>
         )}
         <Link
           to="/explore"
-          className="text-[rgba(30,136,229,1)] font-mono self-center"
+          className="self-center text-sm font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
         >
           Order something else
         </Link>
       </div>
 
       {notification?.link && (
-        <p className="text-[12px] font-mono text-stone-500 md:max-w-xl">
+        <p className="max-w-xl text-[13px] text-stone-600">
           Automatic WhatsApp delivery is not connected yet, so this button opens
           WhatsApp with the full order details already written — press Send to
           notify the restaurant.
         </p>
       )}
-    </main>
+    </section>
   );
 }

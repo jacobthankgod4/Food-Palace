@@ -6,6 +6,10 @@ import ordersCreate from "./handlers/orders-create.js";
 import orderReceipt from "./handlers/order-receipt.js";
 import paymentsVerify from "./handlers/payments-verify.js";
 import paymentsWebhook from "./handlers/payments-webhook.js";
+import authRegister from "./handlers/auth-register.js";
+import authLogin from "./handlers/auth-login.js";
+import authLogout from "./handlers/auth-logout.js";
+import authSession from "./handlers/auth-session.js";
 import adminLogin from "./handlers/admin-login.js";
 import adminLogout from "./handlers/admin-logout.js";
 import adminSession from "./handlers/admin-session.js";
@@ -29,6 +33,10 @@ const routes = [
   { pattern: /^\/api\/orders\/([^/]+)\/receipt\/?$/, handler: orderReceipt, params: ["reference"] },
   { pattern: /^\/api\/payments\/verify\/?$/, handler: paymentsVerify },
   { pattern: /^\/api\/payments\/webhook\/?$/, handler: paymentsWebhook },
+  { pattern: /^\/api\/auth\/register\/?$/, handler: authRegister },
+  { pattern: /^\/api\/auth\/login\/?$/, handler: authLogin },
+  { pattern: /^\/api\/auth\/logout\/?$/, handler: authLogout },
+  { pattern: /^\/api\/auth\/session\/?$/, handler: authSession },
   { pattern: /^\/api\/admin\/login\/?$/, handler: adminLogin },
   { pattern: /^\/api\/admin\/logout\/?$/, handler: adminLogout },
   { pattern: /^\/api\/admin\/session\/?$/, handler: adminSession },

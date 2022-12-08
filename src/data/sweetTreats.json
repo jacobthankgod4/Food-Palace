@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "chin-chin-bowl",
+    "name": "Chin Chin Bowl",
+    "description": "Crispy, golden chin chin bites, lightly sweetened and perfect for snacking.",
+    "price": "₦1,500",
+    "amount": 1500,
+    "category": "sweet-treats",
+    "image": "/sweet-treats.svg"
+  },
+  {
+    "id": 2,
+    "slug": "puff-puff-pack",
+    "name": "Puff Puff Pack",
+    "description": "Soft, fluffy deep-fried dough balls dusted with sugar.",
+    "price": "₦1,200",
+    "amount": 1200,
+    "category": "sweet-treats",
+    "image": "/sweet-treats.svg"
+  },
+  {
+    "id": 3,
+    "slug": "zobo-cake-slice",
+    "name": "Zobo Cake Slice",
+    "description": "Moist hibiscus-infused cake slice with a light cream topping.",
+    "price": "₦2,000",
+    "amount": 2000,
+    "category": "sweet-treats",
+    "image": "/sweet-treats.svg"
+  }
+]

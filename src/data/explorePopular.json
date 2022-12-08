@@ -51,11 +51,11 @@
   },
   {
     "id": 6,
-    "slug": "jollof-rice-fried-chicken-platter",
-    "name": "Jollof Rice & Fried Chicken",
-    "description": "Our signature Jollof rice, served with crispy fried chicken and plantain.",
-    "price": "₦3,500",
-    "amount": 3500,
+    "slug": "party-jollof-grilled-chicken",
+    "name": "Party Jollof & Grilled Chicken",
+    "description": "Smoky party Jollof rice served with a chargrilled chicken leg and fried plantain.",
+    "price": "₦4,200",
+    "amount": 4200,
     "category": "jollof-rice",
     "image": "/explore-rice-chicken2.svg"
   }

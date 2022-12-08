@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/cartContext";
+import { useAuth } from "../context/authContext";
 import { formatNaira } from "../lib/money";
 
 const initialForm = {
@@ -31,8 +32,13 @@ function validate(form) {
 
 export default function Checkout() {
   const { items, subtotal, deliveryFee, total } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(() => ({
+    ...initialForm,
+    email: user?.email ?? "",
+    phone: user?.phone ?? "",
+  }));
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,119 +95,109 @@ export default function Checkout() {
 
   if (items.length === 0) {
     return (
-      <main className="md:px-35 md:py-25 px-4 py-15 flex flex-col gap-7 items-start">
-        <h2 className="md:text-5xl font-mono font-bold">Checkout</h2>
-        <p className="font-mono">Your cart is empty, so there is nothing to pay for yet.</p>
-        <Link
-          to="/explore"
-          className="bg-[rgba(255,122,24,1)] text-white md:font-bold px-6 py-2 rounded-md font-serif"
-        >
+      <section className="page-wrap flex flex-col items-start gap-5 py-12 md:py-16">
+        <h1 className="font-serif text-3xl font-bold text-stone-900 md:text-4xl">
+          Checkout
+        </h1>
+        <p className="text-stone-600">
+          Your cart is empty, so there is nothing to pay for yet.
+        </p>
+        <Link to="/explore" className="btn-primary">
           Browse the menu
         </Link>
-      </main>
+      </section>
     );
   }
 
-  const fieldClass =
-    "border border-stone-400 rounded-md h-12 px-4 w-full placeholder:font-semibold placeholder:text-[17px] outline-stone-400";
-
   return (
-    <main className="md:px-35 md:py-25 px-4 py-15 flex flex-col gap-10">
-      <h2 className="md:text-5xl font-mono font-bold">Checkout</h2>
-      <div className="flex flex-col md:flex-row md:items-start md:gap-20 gap-12">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 md:w-[55%]">
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="fullName"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+    <section className="page-wrap flex flex-col gap-8 py-10 md:py-14">
+      <h1 className="font-serif text-3xl font-bold text-stone-900 md:text-4xl">
+        Checkout
+      </h1>
+      <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-12">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 md:flex-1">
+          <div>
+            <label htmlFor="fullName" className="label-text">
               Full name
             </label>
             <input
               id="fullName"
               name="fullName"
+              autoComplete="name"
               value={form.fullName}
               onChange={updateField}
               placeholder="Chuks Okonkwo"
-              className={fieldClass}
+              className="field"
               aria-invalid={Boolean(errors.fullName)}
             />
             {errors.fullName && (
-              <p className="text-[13px] text-red-600 font-mono">{errors.fullName}</p>
+              <p className="mt-1 text-[13px] text-red-700">{errors.fullName}</p>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="phone"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+          <div>
+            <label htmlFor="phone" className="label-text">
               Phone number
             </label>
             <input
               id="phone"
               name="phone"
+              type="tel"
               inputMode="tel"
+              autoComplete="tel"
               value={form.phone}
               onChange={updateField}
               placeholder="09011838106"
-              className={fieldClass}
+              className="field"
               aria-invalid={Boolean(errors.phone)}
             />
             {errors.phone && (
-              <p className="text-[13px] text-red-600 font-mono">{errors.phone}</p>
+              <p className="mt-1 text-[13px] text-red-700">{errors.phone}</p>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="email"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+          <div>
+            <label htmlFor="email" className="label-text">
               Email address
             </label>
             <input
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
               value={form.email}
               onChange={updateField}
-              placeholder="name@gmail.com"
-              className={fieldClass}
+              placeholder="chuks@example.com"
+              className="field"
               aria-invalid={Boolean(errors.email)}
             />
             {errors.email && (
-              <p className="text-[13px] text-red-600 font-mono">{errors.email}</p>
+              <p className="mt-1 text-[13px] text-red-700">{errors.email}</p>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="address"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+          <div>
+            <label htmlFor="address" className="label-text">
               Delivery address
             </label>
             <textarea
               id="address"
               name="address"
+              autoComplete="street-address"
               value={form.address}
               onChange={updateField}
               rows={3}
               placeholder="12 Taste Boulevard, Lekki Phase 1, Lagos"
-              className="border border-stone-400 rounded-md px-4 py-3 w-full placeholder:font-semibold placeholder:text-[17px] outline-stone-400"
+              className="field-area"
               aria-invalid={Boolean(errors.address)}
             />
             {errors.address && (
-              <p className="text-[13px] text-red-600 font-mono">{errors.address}</p>
+              <p className="mt-1 text-[13px] text-red-700">{errors.address}</p>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="deliveryInstructions"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+          <div>
+            <label htmlFor="deliveryInstructions" className="label-text">
               Delivery instructions
             </label>
             <input
@@ -210,15 +206,12 @@ export default function Checkout() {
               value={form.deliveryInstructions}
               onChange={updateField}
               placeholder="Call when you arrive at the gate"
-              className={fieldClass}
+              className="field"
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="preparationNotes"
-              className="text-[18px] text-[rgba(59,71,88,1)]"
-            >
+          <div>
+            <label htmlFor="preparationNotes" className="label-text">
               Special preparation instructions
             </label>
             <textarea
@@ -228,55 +221,57 @@ export default function Checkout() {
               onChange={updateField}
               rows={3}
               placeholder="Extra pepper sauce, no onions"
-              className="border border-stone-400 rounded-md px-4 py-3 w-full placeholder:font-semibold placeholder:text-[17px] outline-stone-400"
+              className="field-area"
             />
           </div>
 
           {submitError && (
-            <p className="text-[14px] text-red-600 font-mono">{submitError}</p>
+            <p role="alert" className="text-sm text-red-700">
+              {submitError}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-[rgba(255,122,24,1)] w-full rounded-md text-white py-3 cursor-pointer text-[18px] font-semibold font-serif disabled:opacity-60"
+            className="btn-primary w-full py-3 text-base"
           >
             {isSubmitting ? "Starting payment…" : `Pay ${formatNaira(total)}`}
           </button>
-          <p className="text-[12px] font-mono text-stone-500">
+          <p className="text-[13px] text-stone-600">
             You will be redirected to Paystack to complete payment securely. Your
             order is confirmed only after the payment is verified.
           </p>
         </form>
 
-        <section className="md:w-[45%] border border-stone-200 p-5 flex flex-col gap-4 font-mono">
-          <h3 className="text-[22px] font-serif font-bold">Order summary</h3>
-          <ul className="flex flex-col gap-3">
+        <aside className="flex flex-col gap-4 rounded-xl border border-stone-200 p-5 md:w-96">
+          <h2 className="font-serif text-xl font-bold text-stone-900">
+            Order summary
+          </h2>
+          <ul className="flex flex-col gap-3 text-stone-700">
             {items.map((item) => (
               <li key={item.slug} className="flex justify-between gap-4">
                 <span>
-                  {item.name} × {item.quantity}
+                  {item.name} &times; {item.quantity}
                 </span>
                 <span>{formatNaira(item.amount * item.quantity)}</span>
               </li>
             ))}
           </ul>
-          <div className="flex justify-between border-t border-stone-200 pt-3">
+          <div className="flex justify-between border-t border-stone-200 pt-3 text-stone-700">
             <span>Subtotal</span>
             <span>{formatNaira(subtotal)}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between text-stone-700">
             <span>Delivery fee</span>
             <span>{formatNaira(deliveryFee)}</span>
           </div>
-          <div className="flex justify-between text-[20px] font-bold">
+          <div className="flex justify-between border-t border-stone-200 pt-3 text-lg font-bold text-stone-900">
             <span>Total</span>
-            <span className="text-[rgba(255,122,24,1)]">
-              {formatNaira(total)}
-            </span>
+            <span className="text-brand-700">{formatNaira(total)}</span>
           </div>
-        </section>
+        </aside>
       </div>
-    </main>
+    </section>
   );
 }

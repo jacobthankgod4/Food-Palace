@@ -1,22 +1,20 @@
 function AsideScreen() {
   return (
-    <div className="relative w-[40%] h-[85vh] hidden md:block ">
-      {/* Background Image */}
+    <div className="relative hidden min-h-[520px] w-[40%] overflow-hidden rounded-2xl md:block">
       <img
         src="/aside-image.png"
-        alt="Food Palace"
-        className="absolute inset-0 w-full h-full object-cover px-1"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-
-      {/* Orange Overlay */}
-      <div className="absolute inset-0 bg-orange-500 opacity-60" />
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-6">
-        <h1 className="text-5xl font-bold font-serif mb-4">Food Palace</h1>
-        <p className="text-base max-w-xs font-mono">
-          Your journey to delicious, authentic Nigerian meals starts here. Sign
-          up or log in to order your favorites today!
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-brand-800/90 via-brand-700/70 to-brand-600/50"
+      />
+      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-4 px-8 text-center text-white">
+        <p className="font-serif text-4xl font-bold">Food Palace</p>
+        <p className="max-w-xs text-sm leading-relaxed text-brand-50">
+          Your journey to delicious, authentic Nigerian meals starts here.
         </p>
       </div>
     </div>

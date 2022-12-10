@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   HiOutlineEye,
   HiOutlineEyeOff,
@@ -12,12 +12,26 @@ import { useAuth } from "../context/authContext";
 function SignUpScreen() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    email: "",
-    phone: "",
-    password: "",
-    confirmPassword: "",
-    agree: false,
+  const [form, setForm] = useState(() => {
+    let email = "";
+    let phone = "";
+    try {
+      const raw = window.sessionStorage.getItem("foodpalace:pendingCheckout");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        email = parsed?.form?.email || "";
+        phone = parsed?.form?.phone || "";
+      }
+    } catch {
+      // ignore
+    }
+    return {
+      email,
+      phone,
+      password: "",
+      confirmPassword: "",
+      agree: false,
+    };
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -61,7 +75,15 @@ function SignUpScreen() {
         phone: form.phone.trim(),
         password: form.password,
       });
-      navigate("/account");
+      let hasPending = false;
+      try {
+        hasPending = Boolean(
+          window.sessionStorage.getItem("foodpalace:pendingCheckout"),
+        );
+      } catch {
+        // ignore
+      }
+      navigate(hasPending ? "/checkout" : "/account");
     } catch (error) {
       if (error.details && Object.keys(error.details).length > 0) {
         setErrors((current) => ({ ...current, ...error.details }));

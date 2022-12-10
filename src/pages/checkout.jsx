@@ -1,8 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/cartContext";
 import { useAuth } from "../context/authContext";
 import { formatNaira } from "../lib/money";
+
+const PENDING_CHECKOUT_KEY = "foodpalace:pendingCheckout";
+
+function readPendingCheckout() {
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_CHECKOUT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writePendingCheckout(form) {
+  try {
+    window.sessionStorage.setItem(
+      PENDING_CHECKOUT_KEY,
+      JSON.stringify({ form, savedAt: Date.now() }),
+    );
+  } catch {
+    // ignore
+  }
+}
+
+export function clearPendingCheckout() {
+  try {
+    window.sessionStorage.removeItem(PENDING_CHECKOUT_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 const initialForm = {
   fullName: "",
@@ -34,11 +64,18 @@ export default function Checkout() {
   const { items, subtotal, deliveryFee, total } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState(() => ({
-    ...initialForm,
-    email: user?.email ?? "",
-    phone: user?.phone ?? "",
-  }));
+  const [form, setForm] = useState(() => {
+    const pending = readPendingCheckout();
+    if (pending?.form) {
+      return { ...initialForm, ...pending.form };
+    }
+    return {
+      ...initialForm,
+      email: user?.email ?? "",
+      phone: user?.phone ?? "",
+    };
+  });
+  const [restoredPending] = useState(() => Boolean(readPendingCheckout()?.form));
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -54,6 +91,12 @@ export default function Checkout() {
     const validationErrors = validate(form);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
+
+    if (!user) {
+      writePendingCheckout(form);
+      navigate("/account");
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -79,12 +122,14 @@ export default function Checkout() {
       }
 
       if (payload.authorizationUrl) {
+        clearPendingCheckout();
         // The cart is cleared only after a verified payment, so a failed or
         // abandoned payment does not lose the customer's basket.
         window.location.href = payload.authorizationUrl;
         return;
       }
 
+      clearPendingCheckout();
       navigate(`/order-confirmation?reference=${payload.reference}`);
     } catch (error) {
       setSubmitError(error.message);
@@ -114,6 +159,12 @@ export default function Checkout() {
       <h1 className="font-serif text-3xl font-bold text-stone-900 md:text-4xl">
         Checkout
       </h1>
+      {restoredPending && !user && (
+        <p className="rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-stone-700">
+          We saved your checkout details. Please sign in or create an account to
+          continue, then complete your payment here.
+        </p>
+      )}
       <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-12">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 md:flex-1">
           <div>

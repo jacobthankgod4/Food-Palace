@@ -11,7 +11,18 @@ import { useAuth } from "../context/authContext";
 function LoginScreen() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [identifier, setIdentifier] = useState("");
+  const [identifier, setIdentifier] = useState(() => {
+    try {
+      const raw = window.sessionStorage.getItem("foodpalace:pendingCheckout");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return parsed?.form?.email || "";
+      }
+    } catch {
+      // ignore
+    }
+    return "";
+  });
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -32,7 +43,15 @@ function LoginScreen() {
     setBusy(true);
     try {
       await login({ identifier: identifier.trim(), password });
-      navigate("/account");
+      let hasPending = false;
+      try {
+        hasPending = Boolean(
+          window.sessionStorage.getItem("foodpalace:pendingCheckout"),
+        );
+      } catch {
+        // ignore
+      }
+      navigate(hasPending ? "/checkout" : "/account");
     } catch (error) {
       setServerError(error.message);
     } finally {

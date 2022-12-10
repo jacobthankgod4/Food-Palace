@@ -7,7 +7,15 @@ function Login() {
   const { user, ready } = useAuth();
 
   if (ready && user) {
-    return <Navigate to="/account" replace />;
+    let hasPending = false;
+    try {
+      hasPending = Boolean(
+        window.sessionStorage.getItem("foodpalace:pendingCheckout"),
+      );
+    } catch {
+      // ignore
+    }
+    return <Navigate to={hasPending ? "/checkout" : "/account"} replace />;
   }
 
   return (

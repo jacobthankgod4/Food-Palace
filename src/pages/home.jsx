@@ -1,17 +1,19 @@
-import PopularCategories from "../components/categories";
-import ChefsSpecial from "../components/chefsSpecial";
-import HomeScreen from "../components/homeScreen";
-import NewAddition from "../components/newAddtion";
-import SearchBox from "../components/searchBox";
+import HeroSection from "../components/heroSection";
+import AboutSection from "../components/aboutSection";
+import FeaturesSection from "../components/featuresSection";
+import PopularItemsSection from "../components/popularItemsSection";
+import TakeawaySection from "../components/takeawaySection";
+import TestimonialsSection from "../components/testimonialsSection";
 
 function Home() {
   return (
     <>
-      <HomeScreen />
-      <SearchBox />
-      <PopularCategories />
-      <ChefsSpecial />
-      <NewAddition />
+      <HeroSection />
+      <AboutSection />
+      <FeaturesSection />
+      <PopularItemsSection />
+      <TakeawaySection />
+      <TestimonialsSection />
     </>
   );
 }

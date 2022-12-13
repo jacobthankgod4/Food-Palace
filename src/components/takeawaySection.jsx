@@ -14,8 +14,8 @@ function TakeawaySection() {
           />
           {/* phone mockups */}
           <div className="absolute bottom-4 left-6 z-20 flex gap-2">
-            <div className="h-44 w-24 rounded-2xl border-4 border-stone-900 bg-stone-900 shadow-lg" />
-            <div className="h-44 w-24 rounded-2xl border-4 border-stone-900 bg-stone-900 shadow-lg" />
+            <div className="h-44 w-24 rounded-2xl border-4 border-stone-300 bg-white shadow-lg" />
+            <div className="h-44 w-24 rounded-2xl border-4 border-stone-300 bg-white shadow-lg" />
           </div>
           {/* bottle */}
           <img

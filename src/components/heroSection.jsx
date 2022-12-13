@@ -9,11 +9,57 @@ function HeroSection() {
           <p className="text-sm font-semibold text-brand-600">— Restaurant</p>
           <h1 className="font-sans text-4xl font-extrabold leading-tight text-stone-900 md:text-6xl">
             Good F
-            <span aria-hidden="true" className="mx-1 inline-block">🍲</span>
+            <span className="mx-1 inline-flex items-center gap-1 align-middle">
+              <img
+                src="/explore-jollof-veg.svg"
+                alt=""
+                aria-hidden="true"
+                className="inline-block h-8 w-8 rounded-full object-cover md:h-12 md:w-12"
+              />
+              <img
+                src="/swallow-soup.svg"
+                alt=""
+                aria-hidden="true"
+                className="inline-block h-8 w-8 rounded-full object-cover md:h-12 md:w-12"
+              />
+            </span>
             d
             <br />
             Good M
-            <span aria-hidden="true" className="mx-1 inline-block">😋</span>
+            <span className="mx-1 inline-flex items-center gap-1 align-middle">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 48 48"
+                className="inline-block h-8 w-8 md:h-12 md:w-12"
+              >
+                <circle cx="24" cy="24" r="22" fill="#fdba74" />
+                <circle cx="17" cy="20" r="3" fill="#7c2d12" />
+                <circle cx="31" cy="20" r="3" fill="#7c2d12" />
+                <path
+                  d="M16 30 Q24 36 32 30"
+                  stroke="#7c2d12"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 48 48"
+                className="inline-block h-8 w-8 md:h-12 md:w-12"
+              >
+                <circle cx="24" cy="24" r="22" fill="#fdba74" />
+                <circle cx="17" cy="20" r="3" fill="#7c2d12" />
+                <circle cx="31" cy="20" r="3" fill="#7c2d12" />
+                <path
+                  d="M16 30 Q24 36 32 30"
+                  stroke="#7c2d12"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
             d
           </h1>
           <p className="max-w-md text-[15px] leading-relaxed text-stone-600">

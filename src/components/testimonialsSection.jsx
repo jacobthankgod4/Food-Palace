@@ -62,7 +62,7 @@ function TestimonialsSection() {
         <div className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center md:h-[400px]">
           <div className="absolute inset-0 rounded-[45%_55%_50%_50%/50%_45%_55%_50%] bg-brand-100" />
           <img
-            src="/spicy-tilapia.svg"
+            src="/Spicy-tilapia.svg"
             alt="Spicy tilapia pepper soup"
             className="relative z-10 h-56 w-56 rounded-2xl object-cover shadow-lg md:h-72 md:w-72"
           />

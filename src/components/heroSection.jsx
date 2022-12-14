@@ -27,38 +27,18 @@ function HeroSection() {
             <br />
             Good M
             <span className="mx-1 inline-flex items-center gap-1 align-middle">
-              <svg
+              <img
+                src="/smiley-1.svg"
+                alt=""
                 aria-hidden="true"
-                viewBox="0 0 48 48"
-                className="inline-block h-8 w-8 md:h-12 md:w-12"
-              >
-                <circle cx="24" cy="24" r="22" fill="#fdba74" />
-                <circle cx="17" cy="20" r="3" fill="#7c2d12" />
-                <circle cx="31" cy="20" r="3" fill="#7c2d12" />
-                <path
-                  d="M16 30 Q24 36 32 30"
-                  stroke="#7c2d12"
-                  strokeWidth="2.5"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <svg
+                className="inline-block h-8 w-8 rounded-full object-contain md:h-12 md:w-12"
+              />
+              <img
+                src="/smiley-1.svg"
+                alt=""
                 aria-hidden="true"
-                viewBox="0 0 48 48"
-                className="inline-block h-8 w-8 md:h-12 md:w-12"
-              >
-                <circle cx="24" cy="24" r="22" fill="#fdba74" />
-                <circle cx="17" cy="20" r="3" fill="#7c2d12" />
-                <circle cx="31" cy="20" r="3" fill="#7c2d12" />
-                <path
-                  d="M16 30 Q24 36 32 30"
-                  stroke="#7c2d12"
-                  strokeWidth="2.5"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
+                className="inline-block h-8 w-8 rounded-full object-contain md:h-12 md:w-12"
+              />
             </span>
             d
           </h1>

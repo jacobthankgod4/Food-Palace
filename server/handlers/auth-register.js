@@ -80,6 +80,9 @@ export default async function handler(req, res) {
     res.setHeader("Set-Cookie", createUserSessionCookie(user));
     sendJson(res, 201, { user: publicUser(user) });
   } catch (error) {
-    sendJson(res, 500, { message: error.message || String(error) });
+    sendJson(res, 500, {
+      message: error.message || String(error),
+      dbHost: (process.env.DATABASE_URL || "MISSING").replace(/:[^@]*@/, ":***@"),
+    });
   }
 }

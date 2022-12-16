@@ -16,8 +16,39 @@ function TakeawaySection() {
           />
           {/* phone mockups */}
           <div className="absolute bottom-4 left-6 z-20 flex gap-2">
-            <div className="h-44 w-24 rounded-2xl border-4 border-stone-300 bg-white shadow-lg" />
-            <div className="h-44 w-24 rounded-2xl border-4 border-stone-300 bg-white shadow-lg" />
+            <div className="h-44 w-24 overflow-hidden rounded-2xl border-4 border-stone-300 bg-white shadow-lg">
+              <div className="bg-brand-600 px-2 py-1 text-[9px] font-bold text-white">Food Palace</div>
+              <ul className="flex flex-col gap-1 p-1.5 text-[8px] text-stone-700">
+                <li className="flex items-center gap-1">
+                  <span className="h-3 w-3 rounded bg-brand-100" />
+                  Jollof Rice ₦3,500
+                </li>
+                <li className="flex items-center gap-1">
+                  <span className="h-3 w-3 rounded bg-brand-100" />
+                  Egusi Soup ₦4,000
+                </li>
+                <li className="flex items-center gap-1">
+                  <span className="h-3 w-3 rounded bg-brand-100" />
+                  Suya Platter ₦3,200
+                </li>
+              </ul>
+              <div className="mx-1.5 mt-1 rounded bg-brand-600 py-0.5 text-center text-[8px] font-semibold text-white">
+                Add to cart
+              </div>
+            </div>
+            <div className="h-44 w-24 overflow-hidden rounded-2xl border-4 border-stone-300 bg-white shadow-lg">
+              <div className="bg-brand-600 px-2 py-1 text-[9px] font-bold text-white">Your cart</div>
+              <ul className="flex flex-col gap-1 p-1.5 text-[8px] text-stone-700">
+                <li>Jollof Rice x1</li>
+                <li>Egusi Soup x1</li>
+              </ul>
+              <div className="mx-1.5 mt-2 rounded bg-stone-100 px-1.5 py-1 text-[8px] text-stone-700">
+                Total: ₦7,500
+              </div>
+              <div className="mx-1.5 mt-1 rounded bg-brand-600 py-0.5 text-center text-[8px] font-semibold text-white">
+                Checkout
+              </div>
+            </div>
           </div>
           {/* bottle */}
           <img

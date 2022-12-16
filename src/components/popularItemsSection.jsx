@@ -36,16 +36,20 @@ function PopularItemsSection() {
             };
             return (
               <Reveal key={item.id} delay={i + 1} className="food-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <Link to={`/menu/${item.slug}`} className="block overflow-hidden" aria-label={`View ${item.title}`}>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-[1.05]"
+                  />
+                </Link>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <h3 className="font-sans text-lg font-bold text-stone-900">
-                    {item.title}
+                    <Link to={`/menu/${item.slug}`} className="hover:text-brand-700">
+                      {item.title}
+                    </Link>
                   </h3>
                   <div className="mt-auto flex items-center justify-between gap-3">
                     <AddToCartButton

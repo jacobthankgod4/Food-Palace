@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import Reveal from "./reveal";
 
 function HeroSection() {
   return (
     <section className="bg-white py-10 md:py-16">
       <div className="page-wrap grid items-center gap-10 md:grid-cols-2 md:gap-12">
         {/* Left */}
-        <div className="flex flex-col gap-6">
+        <Reveal className="flex flex-col gap-6">
           <p className="text-sm font-semibold text-brand-600">— Restaurant</p>
           <h1 className="font-sans text-4xl font-extrabold leading-tight text-stone-900 md:text-6xl">
             Good F
@@ -78,10 +79,10 @@ function HeroSection() {
               X
             </a>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right: circular arrangement */}
-        <div className="relative mx-auto flex h-[360px] w-full max-w-md items-center justify-center md:h-[420px]">
+        <Reveal delay={1} className="relative mx-auto flex h-[360px] w-full max-w-md items-center justify-center md:h-[420px]">
           {/* golden curved line */}
           <svg
             aria-hidden="true"
@@ -132,7 +133,7 @@ function HeroSection() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

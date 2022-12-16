@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import Logo from "./logo";
+import Reveal from "./reveal";
 
 function Footer() {
   const linkClass = "text-stone-700 transition-colors hover:text-brand-700 hover:underline";
@@ -21,7 +22,7 @@ function Footer() {
         className="pointer-events-none absolute top-0 right-0 hidden h-24 w-24 opacity-70 md:block"
       />
 
-      <div className="page-wrap grid gap-10 py-14 md:grid-cols-5">
+      <Reveal className="page-wrap grid gap-10 py-14 md:grid-cols-5">
         <div className="flex flex-col gap-4">
           <Logo />
           <p className="text-[15px] leading-relaxed text-stone-600">
@@ -109,7 +110,7 @@ function Footer() {
             </li>
           </ul>
         </div>
-      </div>
+      </Reveal>
 
       <div className="border-t border-stone-200">
         <p className="page-wrap py-5 text-center text-[13px] text-stone-600">

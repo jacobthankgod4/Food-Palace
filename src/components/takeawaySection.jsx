@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 
+import Reveal from "./reveal";
+
 function TakeawaySection() {
   return (
     <section className="bg-white py-14 md:py-20">
       <div className="page-wrap grid items-center gap-10 md:grid-cols-2 md:gap-12">
         {/* Left composition */}
-        <div className="relative mx-auto flex h-[340px] w-full max-w-md items-center justify-center md:h-[420px]">
+        <Reveal className="relative mx-auto flex h-[340px] w-full max-w-md items-center justify-center md:h-[420px]">
           <div className="absolute inset-0 rounded-[40%_60%_55%_45%/45%_40%_60%_55%] bg-brand-100" />
           <img
             src="/explore-jollof-fish.svg"
@@ -31,10 +33,10 @@ function TakeawaySection() {
             aria-hidden="true"
             className="absolute right-2 top-2 z-20 h-16 w-16 rounded-full object-cover shadow-md"
           />
-        </div>
+        </Reveal>
 
         {/* Right text */}
-        <div className="flex flex-col gap-5">
+        <Reveal delay={1} className="flex flex-col gap-5">
           <p className="text-sm font-semibold text-brand-600">Take away</p>
           <h2 className="font-sans text-3xl font-extrabold leading-tight text-stone-900 md:text-4xl">
             Simple Way To Order Your Food
@@ -52,7 +54,7 @@ function TakeawaySection() {
           <p className="text-[13px] text-stone-500">
             Order directly from our website and get your food delivered.
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

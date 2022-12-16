@@ -1,3 +1,5 @@
+import Reveal from "./reveal";
+
 function FeaturesSection() {
   const features = [
     {
@@ -38,19 +40,16 @@ function FeaturesSection() {
       />
 
       <div className="page-wrap flex flex-col items-center gap-10">
-        <div className="text-center">
+        <Reveal className="text-center">
           <p className="text-sm font-semibold text-brand-600">Features</p>
           <h2 className="mt-1 font-sans text-3xl font-extrabold text-stone-900 md:text-4xl">
             Our Awesome Services
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid w-full gap-8 md:grid-cols-3">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex flex-col items-center gap-4 text-center"
-            >
+          {features.map((feature, i) => (
+            <Reveal key={feature.title} delay={i + 1} className="flex flex-col items-center gap-4 text-center">
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 text-3xl">
                 <span aria-hidden="true">{feature.icon}</span>
               </div>
@@ -60,7 +59,7 @@ function FeaturesSection() {
               <p className="max-w-xs text-[15px] leading-relaxed text-stone-600">
                 {feature.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

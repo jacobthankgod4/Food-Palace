@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import chefsSpecial from "../data/chefsSpecial.json";
+import Reveal from "./reveal";
 import AddToCartButton from "./addToCartButton";
 import { formatNaira } from "../lib/money";
 
@@ -9,12 +10,12 @@ function PopularItemsSection() {
   return (
     <section className="bg-brand-50 py-14 md:py-20">
       <div className="page-wrap flex flex-col items-center gap-10">
-        <div className="text-center">
+        <Reveal className="text-center">
           <p className="text-sm font-semibold text-brand-600">Recipes</p>
           <h2 className="mt-1 font-sans text-3xl font-extrabold text-stone-900 md:text-4xl">
             Most Popular Items
           </h2>
-        </div>
+        </Reveal>
 
         {/* decorative bowl right */}
         <img
@@ -25,7 +26,7 @@ function PopularItemsSection() {
         />
 
         <div className="grid w-full gap-6 md:grid-cols-3">
-          {items.map((item) => {
+          {items.map((item, i) => {
             const product = {
               slug: item.slug,
               name: item.title,
@@ -34,10 +35,7 @@ function PopularItemsSection() {
               image: item.image,
             };
             return (
-              <article
-                key={item.id}
-                className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm"
-              >
+              <Reveal key={item.id} delay={i + 1} className="food-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -60,7 +58,7 @@ function PopularItemsSection() {
                     </p>
                   </div>
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Reveal from "./reveal";
 
 const testimonials = [
   {
@@ -24,7 +25,7 @@ function TestimonialsSection() {
     <section className="bg-white py-14 md:py-20">
       <div className="page-wrap grid items-center gap-10 md:grid-cols-2 md:gap-12">
         {/* Left text */}
-        <div className="flex flex-col gap-5">
+        <Reveal className="flex flex-col gap-5">
           <p className="text-sm font-semibold text-brand-600">Testimonial</p>
           <h2 className="font-sans text-3xl font-extrabold leading-tight text-stone-900 md:text-4xl">
             That&apos;s what our Client Says
@@ -56,17 +57,17 @@ function TestimonialsSection() {
             <p className="font-sans font-bold text-stone-900">{current.name}</p>
             <p className="text-[13px] text-stone-600">{current.title}</p>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right image blob */}
-        <div className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center md:h-[400px]">
+        <Reveal delay={1} className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center md:h-[400px]">
           <div className="absolute inset-0 rounded-[45%_55%_50%_50%/50%_45%_55%_50%] bg-brand-100" />
           <img
             src="/Spicy-tilapia.svg"
             alt="Spicy tilapia pepper soup"
             className="relative z-10 h-56 w-56 rounded-2xl object-cover shadow-lg md:h-72 md:w-72"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

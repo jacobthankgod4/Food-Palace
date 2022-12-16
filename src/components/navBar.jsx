@@ -6,7 +6,7 @@ import {
   HiOutlineSearch,
   HiX,
 } from "react-icons/hi";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/cartContext";
 import { useAuth } from "../context/authContext";
 
@@ -19,11 +19,28 @@ const mobileLinkClass = ({ isActive }) =>
 
 function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const { user } = useAuth();
   const { count } = useCart();
+  const navigate = useNavigate();
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
   const closeNavBar = () => setIsOpen(false);
+  const closeSearch = () => setSearchOpen(false);
+
+  useEffect(() => {
+    if (!searchOpen) return undefined;
+    function handleKeyDown(event) {
+      if (event.key === "Escape") setSearchOpen(false);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [searchOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -97,13 +114,14 @@ function NavBar() {
 
   return (
     <nav aria-label="Main navigation" className="flex items-center gap-1">
-      <Link
-        to="/explore"
+      <button
+        type="button"
         aria-label="Search menu"
         className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-800 hover:bg-stone-100"
+        onClick={() => setSearchOpen(true)}
       >
         <HiOutlineSearch size={22} aria-hidden="true" />
-      </Link>
+      </button>
       <Link
         to="/orders"
         aria-label={count > 0 ? `Cart, ${count} items` : "Cart"}
@@ -127,6 +145,57 @@ function NavBar() {
       >
         <HiMenu size={26} aria-hidden="true" />
       </button>
+      {searchOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] flex items-start justify-center bg-black/40 px-4 pt-20"
+            onClick={closeSearch}
+          >
+            <div
+              className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const q = searchTerm.trim();
+                  closeSearch();
+                  navigate(q ? `/explore?q=${encodeURIComponent(q)}` : "/explore");
+                }}
+                className="flex items-center gap-2"
+              >
+                <HiOutlineSearch
+                  size={20}
+                  className="text-stone-400"
+                  aria-hidden="true"
+                />
+                <input
+                  autoFocus
+                  type="search"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search Nigerian dishes..."
+                  className="flex-1 border-0 bg-transparent text-stone-800 outline-none placeholder:text-stone-400"
+                />
+                <button
+                  type="submit"
+                  className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+                >
+                  Search
+                </button>
+                <button
+                  type="button"
+                  onClick={closeSearch}
+                  aria-label="Close search"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-stone-600 hover:bg-stone-100"
+                >
+                  <HiX size={20} aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+          </div>,
+          document.body,
+        )}
       {mobileMenu}
     </nav>
   );

@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import Reveal from "./reveal";
 
 function AboutSection() {
   return (
     <section className="bg-brand-50 py-14 md:py-20">
       <div className="page-wrap grid items-center gap-10 md:grid-cols-2 md:gap-12">
         {/* Left image composition */}
-        <div className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center md:h-[400px]">
+        <Reveal className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center md:h-[400px]">
           <div className="absolute inset-0 rounded-3xl bg-brand-100/60" />
           <img
             src="/amala-gbegiri.svg"
@@ -17,10 +18,10 @@ function AboutSection() {
             alt="Peppered snail"
             className="absolute bottom-4 right-4 z-20 h-24 w-24 rounded-full border-4 border-white object-cover shadow-md md:h-32 md:w-32"
           />
-        </div>
+        </Reveal>
 
         {/* Right text */}
-        <div className="flex flex-col gap-5">
+        <Reveal delay={1} className="flex flex-col gap-5">
           <p className="text-sm font-semibold text-brand-600">About us</p>
           <h2 className="font-sans text-3xl font-extrabold leading-tight text-stone-900 md:text-4xl">
             Simple Way of Eating Delicious
@@ -35,7 +36,7 @@ function AboutSection() {
               Explore Our Story
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

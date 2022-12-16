@@ -80,6 +80,6 @@ export default async function handler(req, res) {
     res.setHeader("Set-Cookie", createUserSessionCookie(user));
     sendJson(res, 201, { user: publicUser(user) });
   } catch (error) {
-    handleError(res, error);
+    sendJson(res, 500, { message: error.message || "Something went wrong." });
   }
 }

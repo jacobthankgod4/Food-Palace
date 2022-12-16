@@ -37,6 +37,7 @@ function SignUpScreen() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [verificationSent, setVerificationSent] = useState(false);
 
   function updateField(event) {
     const { name, value, type, checked } = event.target;
@@ -70,11 +71,15 @@ function SignUpScreen() {
 
     setBusy(true);
     try {
-      await register({
+      const result = await register({
         email: form.email.trim(),
         phone: form.phone.trim(),
         password: form.password,
       });
+      if (result.needsVerification) {
+        setVerificationSent(true);
+        return;
+      }
       let hasPending = false;
       try {
         hasPending = Boolean(
@@ -109,6 +114,23 @@ function SignUpScreen() {
       )}
     </button>
   );
+
+  if (verificationSent) {
+    return (
+      <section className="flex w-full max-w-md flex-col gap-6">
+        <h1 className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
+          Check your email
+        </h1>
+        <p className="text-[15px] leading-relaxed text-stone-600">
+          We sent a verification link to {form.email}. Open it to activate your
+          account, then sign in.
+        </p>
+        <Link to="/login" className="btn-primary w-full text-base">
+          Go to login
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section className="flex w-full max-w-md flex-col gap-6">

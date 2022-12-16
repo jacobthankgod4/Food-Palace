@@ -112,8 +112,28 @@ function NavBar() {
       )
     : null;
 
+  const desktopLinkClass = ({ isActive }) =>
+    `px-3 py-2 text-sm font-medium transition-colors ${
+      isActive ? "text-brand-700" : "text-stone-700 hover:text-brand-700"
+    }`;
+
   return (
     <nav aria-label="Main navigation" className="flex items-center gap-1">
+      {/* Desktop links */}
+      <div className="hidden items-center gap-1 md:flex">
+        <NavLink to="/" end className={desktopLinkClass}>
+          Home
+        </NavLink>
+        <NavLink to="/explore" className={desktopLinkClass}>
+          Menu
+        </NavLink>
+        <NavLink to="/orders" className={desktopLinkClass}>
+          Cart
+        </NavLink>
+        <NavLink to="/account" className={desktopLinkClass}>
+          {user ? "Account" : "Sign in"}
+        </NavLink>
+      </div>
       <button
         type="button"
         aria-label="Search menu"
@@ -134,10 +154,11 @@ function NavBar() {
           </span>
         )}
       </Link>
+      {/* Mobile hamburger */}
       <button
         ref={menuButtonRef}
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-800 hover:bg-stone-100"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-800 hover:bg-stone-100 md:hidden"
         aria-label="Open menu"
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
